@@ -26,7 +26,7 @@ section{margin-top:44px}h2{font-size:27px;font-weight:800}
 .hero p{margin-top:8px;max-width:44ch}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;padding:0 10px}
-nav a{flex:1;max-width:130px;min-height:48px;display:grid;place-items:center;text-decoration:none;font-weight:650;color:var(--ink)}
+nav a{flex:1;max-width:130px;font-size:16px;min-height:48px;display:grid;place-items:center;text-decoration:none;font-weight:650;color:var(--ink)}
 #map,#places,#trips,#safety{scroll-margin-top:64px}
 .map{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .map svg{display:block;width:100%;min-width:930px;height:auto}
@@ -51,7 +51,7 @@ nav a{flex:1;max-width:130px;min-height:48px;display:grid;place-items:center;tex
 .safe ul{margin:12px 0 0;padding-left:22px}.safe li+li{margin-top:7px}
 footer{margin:44px 0 34px;color:var(--soft);font-size:15px}
 /* place page */
-.bar{padding:6px 0}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:650 16px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.bar{padding:6px 0}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer}
 .head h1{font-size:clamp(31px,8vw,46px);font-weight:850;margin-top:14px}.head .kind{font-size:16px}
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 6px;scroll-padding:0 18px}
 .shots figure{margin:0;flex:0 0 auto;max-width:86vw;scroll-snap-align:start}
@@ -61,24 +61,37 @@ figcaption{font-size:15px;color:var(--soft);margin-top:7px;max-width:40ch}
 .note{margin-top:18px;border-radius:12px;background:var(--warn);color:var(--warnink);padding:14px 16px;max-width:62ch}
 .facts{color:var(--soft);font-size:15px;margin-top:18px}
 .next{display:flex;justify-content:space-between;gap:10px;margin-top:32px}.next .btn{max-width:48%;padding:10px 14px}
+.pool{display:grid;gap:8px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pool button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pool img{aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--line)}
+.pool span{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin:5px 2px 6px}
+.grp{margin-top:30px}.grp h2{font-size:22px}.grp h2 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#07100e;color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
+dialog img{width:100%;height:100%;min-height:0;object-fit:contain}
+dialog .top,dialog .bot{display:flex;align-items:center;gap:10px;padding:10px 14px}dialog .top{justify-content:space-between}
+dialog .bot p{flex:1;text-align:center;font-size:16px;line-height:1.35}
+dialog .btn{background:#1d2f29;border-color:#3c544b;color:#fff}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main id="home">
 <div class="hero"><img src="img/trinity-2021.jpg" alt="Trinity Falls dropping down the rocks in green forest"><div><div class="wrap"><h1>Wallibou River</h1><p>Waterfalls, hot springs and old volcano layers in St. Vincent, going up from the first waterfall.</p></div></div></div>
-<nav aria-label="Sections"><div class="wrap"><a href="#map">Map</a><a href="#places">Places</a><a href="#trips">Trips</a><a href="#safety">Safety</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><a href="#map">Map</a><a href="#places">Places</a><a href="#photos">Photos</a><a href="#trips">Trips</a><a href="#safety">Safety</a></div></nav>
 <div class="wrap">
 <section id="map"><h2>The river map</h2><p class="sub">Tap a name to open the place. Slide the map sideways to go up the river.</p>
 <div class="map" id="mapbox" tabindex="0" role="region" aria-label="Map of the Wallibou River"></div>
 <div class="key" id="key"></div>
 <p class="sub" style="font-size:15px">Places are close, not exact. A mark can be 200 metres out or more, so do not find your way with this map.</p></section>
 <section id="places"><h2>Places, going up</h2><ul class="list" id="list"></ul></section>
+<section><h2>All the photos</h2><p class="sub">Every picture in one place, with the dates, so you can see the river before and after the volcano.</p><p style="margin-top:14px"><a class="btn" href="#photos">See all photos</a></p></section>
 <section id="trips"><h2>Trips on the river</h2><p class="sub">Four ways to see it. Walking times will be added.</p><div class="trips" id="triplist"></div></section>
 <section id="safety"><div class="safe"><h2>Before you go up</h2><ul><li>Go with someone who knows the river.</li><li>Do not go into a gorge when rain is falling, or when rain is heavy up in the mountain.</li><li>If the water turns brown or starts to rise, get out of the river and up to high ground right away.</li><li>Test hot spring water before you go in. It can burn, and it can change.</li><li>Banks and layers can fall. Do not dig in them or stand under them.</li><li>The April 2021 eruption changed this valley, and the river still moves. A path from last year may be gone.</li><li>Tell somebody at home where you are going and when you will be back.</li></ul></div></section>
 <footer>Places, names and photos by Ozari Williams. River lines traced from the 2015 landslide map of Saint Vincent.</footer>
 </div></main>
 <main id="place" class="wrap" hidden></main>
+<dialog id="big" aria-label="Photo"><div class="top"><span id="num"></span><button class="btn" id="shut">Close</button></div><img id="bigimg" alt=""><div class="bot"><button class="btn" id="prev">Back</button><p id="cap"></p><button class="btn" id="nxt">Next</button></div></dialog>
 <script>
 {
 // River lines traced from the 2015 Saint Vincent landslide map. Same grid as the place positions in index.html.
@@ -172,12 +185,12 @@ const RIVER={
 
 const KIND={fall:['Waterfall','--fall'],hot:['Hot spring','--hot'],spring:['Spring water','--spring'],rock:['Old volcano layers','--rock'],mark:['On the way','--mark']};
 const PLACES=[
-{id:'first',n:'First waterfall',k:'fall',box:[-190,400],s:'A thin, straight fall beside the river.',t:['The first waterfall you meet going up. It drops thin and straight down the bank beside the river.'],p:[['first-waterfall','21 November 2021']]},
+{id:'first',n:'First waterfall',k:'fall',box:[-190,400],s:'A thin, straight fall beside the river.',t:['The first waterfall you meet going up. It drops thin and straight down the bank beside the river.'],p:[['first-waterfall','21 November 2021'],['first-waterfall-2023','River high and brown, 8 January 2023']]},
 {id:'springs',n:'Wallibou Springs',k:'spring',box:[-20,600],s:'Spring water coming out beside the river.',t:['Ozari calls it some of the best spring water you could drink.'],w:'The water has not been tested, so treat it before you drink.',p:[['springs-ozari','Ozari drinking at the springs, 11 December 2022']]},
-{id:'trinity',n:'Trinity Falls',k:'fall',box:[165,320],s:'The first big waterfall on the river.',t:['The first big waterfall going up the Wallibou.'],p:[['trinity-2021','5 September 2021'],['trinity-jan-2023','8 January 2023'],['trinity-apr-2023','30 April 2023']]},
+{id:'trinity',n:'Trinity Falls',k:'fall',box:[165,320],s:'The first big waterfall on the river.',t:['The first big waterfall going up the Wallibou.','Before the 2021 eruption it was green all around. In March 2024 it was buried by a landslide. Then the river washed it out, and Ozari says it looks like it did before.'],w:'That bank has come down once. Do not stay close under it.',p:[['trinity-2020','Before the eruption, 28 June 2020'],['trinity-2021','After the eruption, 5 September 2021'],['trinity-2022','11 December 2022'],['trinity-2022-wide','11 December 2022'],['trinity-jan-2023','8 January 2023'],['trinity-apr-2023','30 April 2023'],['trinity-buried-2024','Buried by the landslide, 3 March 2024']]},
 {id:'bank',n:'Waterfall off the bank',k:'fall',box:[322,560],s:'A fall that comes off the river bank, just after Trinity.',t:['This one comes off the bank of the river, a little way above Trinity Falls.'],p:[]},
-{id:'hot1',n:'Hot spring 1',k:'hot',box:[330,240],s:'In the river. Covered over now.',t:['A hot spring in the river itself, not on the bank. It is covered over now.'],p:[]},
-{id:'hot2',n:'Hot spring 2',k:'hot',box:[540,310],s:'In the river. Covered over now.',t:['The second hot spring, also in the river. It is covered over now.'],p:[]},
+{id:'hot1',n:'Hot spring 1',k:'hot',box:[330,240],s:'In the river. Mostly buried now.',t:['A hot spring in the river itself, not on the bank. People used to stop here and bathe.','It is mostly buried now, and you have to know exactly where it was to find it. But that is nature. One day it may come back.'],p:[['hot-spring-1-2021','Before the eruption, 7 March 2021']]},
+{id:'hot2',n:'Hot spring 2',k:'hot',box:[540,310],s:'Hot water running over bright green rocks.',t:['The second hot spring, also in the river. The hot water runs over bright green and yellow growth on the rocks. It was running in November 2021 and again in March 2024.'],w:'Test the water with care first. It can burn.',p:[['hot-spring-2-2021','21 November 2021'],['hot-spring-2-2024','3 March 2024']]},
 {id:'jasmine',n:'Jasmine Falls',k:'fall',box:[430,760],s:'Six falls going up a side stream, then the tall one.',t:['Jasmine is up a side stream on the south side. You pass six waterfalls going up, then you reach Jasmine itself, and it is very tall.'],p:[['jasmine','The tall one, 11 June 2023'],['jasmine-climb','Going up, 11 June 2023']]},
 {id:'hot3',n:'Hot Springs',k:'hot',box:[650,220],s:'The main hot springs on the river.',t:['The third of the four hot springs, and the main one people come for.'],w:'Test the water with care first. It can burn.',p:[['hot-springs','8 January 2023'],['hot-springs-ozari','Ozari at the springs, 8 January 2023']]},
 {id:'gorge',n:'First gorge waterfall',k:'fall',box:[770,650],s:'Runs all the time. The gorge changed after the eruption.',t:['The waterfall in the first gorge, after the Hot Springs. It runs all the time.','The gorge does not look the same since the 2021 eruption. Both photos are the same place.'],w:'Never go into the gorge when rain is falling or the water is brown.',p:[['gorge-before','Before the eruption, 6 December 2020'],['gorge-after','After the eruption, 5 September 2021']]},
@@ -192,6 +205,7 @@ const PLACES=[
 {id:'petit',n:'Petit Wallibou Falls',k:'fall',box:[265,1030],s:'Six falls up its own stream. A hard climb.',t:['Petit Wallibou is a different stream, with six waterfalls. The climb is hard. Ozari had to climb about five waterfalls before he saw the tall one.'],w:'Climbing wet rock is dangerous. Not for a first trip.',p:[['petit','The tall one, 11 September 2020'],['petit-log','The one with the log, 11 September 2020']]}
 ];
 const TRIPS=[['Trinity Falls','Up the river to the first big waterfall.',['first','springs','trinity']],['Hot Springs and the Cascade','Through the first gorge. Dry weather only.',['trinity','hot3','gorge','hot4','cascade']],['Jasmine Falls','Six falls up the side stream, then the tall one.',['jasmine']],['Petit Wallibou','A hard climb for strong, experienced walkers.',['petit']]];
+const RIVERPICS=[['rainbow-2024','On the way there, 3 March 2024'],['river-2020','The river before the eruption, 28 June 2020'],['river-2021','The river after the eruption, 21 November 2021']];
 const $=q=>document.querySelector(q),by=id=>PLACES.find(p=>p.id===id),col=p=>`var(${KIND[p.k][1]})`;
 const riverW={'0.24':2.5,'0.36':4,'0.6':6,'0.72':8,'0.84':11};
 let m='<svg viewBox="-330 180 1740 1130" role="group" aria-label="Wallibou River and its places">'
@@ -207,8 +221,17 @@ $('#mapbox').innerHTML=m;
 $('#key').innerHTML=['fall','hot','spring','rock'].map(k=>`<span style="--c:var(${KIND[k][1]})"><i></i>${KIND[k][0]}</span>`).join('');
 $('#list').innerHTML=PLACES.map(p=>`<li><a href="#${p.id}" style="--c:${col(p)}">${p.p.length?`<img src="img/${p.p[0][0]}.jpg" alt="" loading="lazy">`:'<span class="none">Photo to come</span>'}<div><h3>${p.n}</h3><p class="kind">${KIND[p.k][0]}</p><p>${p.s}</p></div></a></li>`).join('');
 $('#triplist').innerHTML=TRIPS.map(t=>`<div class="trip"><h3>${t[0]}</h3><p>${t[1]}</p><ol>${t[2].map(i=>`<li><a href="#${i}">${by(i).n}</a></li>`).join('')}</ol></div>`).join('');
+let ALL=[],at=0;
+const big=n=>{at=(n+ALL.length)%ALL.length;const f=ALL[at];$('#bigimg').src=`img/${f[0]}.jpg`;$('#bigimg').alt=f[2]+'. '+f[1];$('#cap').textContent=f[2]+'. '+f[1];$('#num').textContent=`${at+1} of ${ALL.length}`;if(!$('#big').open)$('#big').showModal()};
+$('#prev').onclick=()=>big(at-1);$('#nxt').onclick=()=>big(at+1);$('#shut').onclick=()=>$('#big').close();
+$('#big').addEventListener('keydown',e=>{if(e.key==='ArrowRight')big(at+1);if(e.key==='ArrowLeft')big(at-1)});
+let sx=0;$('#bigimg').addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX},{passive:true});$('#bigimg').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)big(at+(d<0?1:-1))});
+const photos=pl=>{ALL=[];const G=[{n:'The river',p:RIVERPICS},...PLACES.filter(p=>p.p.length)];
+pl.innerHTML='<div class="bar"><a class="btn" href="#home">Back to the river</a></div><div class="head"><h1 tabindex="-1">Photos</h1><p class="sub">Tap a picture to see it big. The volcano erupted in April 2021.</p></div>'+G.map(g=>`<section class="grp"><h2>${g.id?`<a href="#${g.id}">${g.n}</a>`:g.n}</h2><div class="pool">${g.p.map(f=>{ALL.push([f[0],f[1],g.n]);return `<button data-n="${ALL.length-1}"><img src="img/${f[0]}.jpg" alt="${g.n}" loading="lazy"><span>${f[1]}</span></button>`}).join('')}</div></section>`).join('')+'<footer>Photos by Ozari Williams.</footer>';
+pl.querySelectorAll('.pool button').forEach(b=>b.onclick=()=>big(+b.dataset.n));scrollTo(0,0)};
 let homeY=0,open=false;
 const show=()=>{const id=location.hash.slice(1),p=by(id),pl=$('#place'),h=$('#home');
+if(id==='photos'){if(!open)homeY=lastY;open=true;h.hidden=true;pl.hidden=false;document.title='Photos · Wallibou River';photos(pl);return}
 if(!p){pl.hidden=true;h.hidden=false;document.title='Wallibou River';if(open){open=false;const s=id&&id!=='home'&&document.getElementById(id);s?s.scrollIntoView():scrollTo(0,homeY)}return}
 if(!open)homeY=lastY;open=true;h.hidden=true;pl.hidden=false;document.title=p.n+' · Wallibou River';
 const i=PLACES.indexOf(p),a=PLACES[i-1],b=PLACES[i+1];
